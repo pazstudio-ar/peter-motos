@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peter Motos · Seguimiento de tu moto</title>
 <meta name="description" content="Peter Motos, taller de motos. Seguí el arreglo de tu moto: estado, fotos, presupuesto y pago.">
+<meta name="theme-color" content="#101012">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Peter Motos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --noche:#0A1A33;--noche2:#12284A;--azul:#1E7BFF;--azul2:#5AB0FF;--acero:#D6DEE8;--fondo:#EEF2F7;--blanco:#fff;
-  --ambar:#F5A524;--verde:#16A34A;--texto:#0E1B2C;--gris:#5B6B80;
+  --noche:#101012;--noche2:#232327;--oro:#C9A227;--oro2:#F3D77A;--oro-g:linear-gradient(135deg,#A77B12 0%,#E9C75C 45%,#FFF0B3 60%,#C9A227 100%);--negro-g:linear-gradient(160deg,#2A2A2F 0%,#101012 55%,#000 100%);--acero:#DADADD;--fondo:#F1F1F2;--blanco:#fff;--azul:var(--oro);--azul2:var(--oro2);
+  --ambar:#E0B84A;--verde:#16A34A;--texto:#0E1B2C;--gris:#5B6B80;
   --d:'Saira Condensed',Impact,sans-serif;--t:'Barlow',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -25,23 +30,23 @@ h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1;margin:0;text-transf
 h2{font-size:1.6rem}
 
 /* barra de muestra */
-.demo{background:var(--ambar);color:var(--noche);font-size:.88rem;font-weight:600}
+.demo{background:#000;color:var(--oro2);font-size:.88rem;font-weight:600}
 .demo .envolver{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 0}
 .demo nav{display:flex;gap:6px}
-.demo nav a{padding:5px 12px;border-radius:999px;text-decoration:none;border:2px solid var(--noche)}
-.demo nav a.on{background:var(--noche);color:#fff}
+.demo nav a{padding:5px 12px;border-radius:999px;text-decoration:none;border:1.5px solid var(--oro)}
+.demo nav a.on{background:var(--oro-g);color:#000;border-color:transparent}
 
 /* cabecera */
-.cab{background:var(--noche);color:#fff}
+.cab{background:var(--negro-g);color:#fff;border-bottom:1px solid rgba(233,199,92,.35)}
 .cab .envolver{display:flex;align-items:center;gap:12px;padding:12px 0}
-.cab img{width:54px;height:60px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
-.cab b{display:block;font:800 1.5rem/1 var(--d);font-style:italic;text-transform:uppercase}
+.cab img{width:54px;height:60px;object-fit:contain;background:#fff;border-radius:12px;padding:3px;box-shadow:0 0 0 2px #C9A227}
+.cab b{display:block;font:800 1.5rem/1 var(--d);font-style:italic;text-transform:uppercase;background:var(--oro-g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cab small{color:var(--azul2);font-weight:600}
 .cab .wa{margin-left:auto;width:44px;height:44px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff}
 .cab .wa svg{width:24px;height:24px}
 
 /* patente estilo mercosur */
-.top{background:linear-gradient(180deg,var(--noche) 0,var(--noche) 60%,var(--fondo) 60%);padding:18px 0 4px}
+.top{background:linear-gradient(180deg,#000 0,#1B1B1F 60%,var(--fondo) 60%);padding:18px 0 4px}
 .patente{width:min(300px,86%);margin:0 auto;background:#fff;border:3px solid #111;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(10,26,51,.35)}
 .patente .banda{background:#0039A6;color:#fff;font:600 .72rem var(--t);letter-spacing:.12em;text-align:center;padding:4px 0}
 .patente .num{font:800 clamp(2.6rem,12vw,3.6rem)/1.15 var(--d);text-align:center;letter-spacing:.06em;color:#111}
@@ -63,11 +68,11 @@ h2{font-size:1.6rem}
 .pasos .bola{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acero);color:var(--gris);font:800 1rem var(--d);position:relative;z-index:1}
 .pasos b{display:block;font-weight:700;padding-top:5px}
 .pasos span.f{font-size:.88rem;color:var(--gris)}
-.pasos li.hecho .bola{background:var(--azul);color:#fff}
+.pasos li.hecho .bola{background:var(--oro-g);color:#000}
 .pasos li.hecho::before{background:var(--azul)}
-.pasos li.ahora .bola{background:var(--ambar);color:var(--noche);box-shadow:0 0 0 5px rgba(245,165,36,.25)}
-.pasos li.ahora b{color:var(--noche)}
-.estado-chip{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem;background:var(--ambar);color:var(--noche)}
+.pasos li.ahora .bola{background:#000;color:var(--oro2);box-shadow:0 0 0 3px #C9A227,0 0 0 8px rgba(201,162,39,.2)}
+.pasos li.ahora b{color:#000}
+.estado-chip{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem;background:var(--oro-g);color:#000}
 .estado-chip.listo{background:var(--verde);color:#fff}
 
 /* fotos */
@@ -87,7 +92,7 @@ h2{font-size:1.6rem}
 @media(min-width:560px){.acciones{grid-template-columns:1fr 1fr}}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 18px;border-radius:14px;border:0;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;text-align:center}
 .btn svg{width:22px;height:22px;flex:none}
-.btn.prim{background:var(--azul);color:#fff}
+.btn.prim{background:var(--oro-g);color:#000;box-shadow:0 6px 18px rgba(201,162,39,.35)}
 .btn.sec{background:var(--fondo);color:var(--texto)}
 .btn.verde{background:#25D366;color:#fff}
 .btn.mp{background:#00B1EA;color:#fff}
@@ -98,20 +103,21 @@ h2{font-size:1.6rem}
 .pago div{background:var(--fondo);border-radius:12px;padding:12px 6px}
 .pago small{display:block;color:var(--gris);font-weight:600;font-size:.8rem}
 .pago b{font:800 1.3rem var(--d)}
-.pago .saldo{background:var(--noche);color:#fff}
+.pago .saldo{background:var(--negro-g);color:#fff}
 .pago .saldo small{color:var(--azul2)}
 
 /* historial */
 .hist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .hist li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;font-size:.95rem}
 .hist time{color:var(--gris);font-weight:600}
-.prox{margin-top:16px;padding:14px;border-radius:12px;background:var(--noche);color:#fff;display:flex;gap:12px;align-items:center}
-.prox svg{width:28px;height:28px;flex:none;color:var(--ambar)}
+.prox{margin-top:16px;padding:14px;border-radius:12px;background:var(--negro-g);color:#fff;display:flex;gap:12px;align-items:center}
+.prox svg{width:28px;height:28px;flex:none;color:var(--oro2)}
 
 /* panel */
-.panel-cab{background:var(--noche);color:#fff;padding:20px 0}
+.panel-cab{background:var(--negro-g);color:#fff;padding:20px 0}
+.panel-cab h1{background:var(--oro-g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .panel-cab h1{font-size:2rem;font-style:italic}
-.panel-cab p{margin:4px 0 0;color:#B8C7DB}
+.panel-cab p{margin:4px 0 0;color:#C9C9CE}
 .resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
 .resumen div{background:#fff;border-radius:14px;padding:12px;text-align:center}
 .resumen b{display:block;font:800 1.8rem var(--d)}
@@ -139,8 +145,8 @@ h2{font-size:1.6rem}
 .prev{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .prev img{width:70px;height:70px;object-fit:cover;border-radius:10px}
 
-footer{background:var(--noche);color:#B8C7DB;padding:24px 0 30px;margin-top:24px;font-size:.92rem}
-footer b{color:#fff;font:800 1.3rem var(--d);font-style:italic;text-transform:uppercase}
+footer{background:var(--negro-g);color:#C9C9CE;border-top:1px solid rgba(233,199,92,.35);padding:24px 0 30px;margin-top:24px;font-size:.92rem}
+footer b{color:var(--oro2);font:800 1.3rem var(--d);font-style:italic;text-transform:uppercase}
 footer ul{margin:10px 0 0;padding-left:18px}
 
 .aviso{position:fixed;left:50%;bottom:18px;width:max-content;transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s;background:var(--noche);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100% - 28px);z-index:10}
@@ -239,7 +245,7 @@ function panel(){
   var cuenta=[0,0,0];motos.forEach(function(m){if(m.estado===4)cuenta[2]++;else if(m.estado===2)cuenta[1]++;else cuenta[0]++});
   var h='<section class="panel-cab"><div class="envolver"><h1>Panel del taller</h1><p>Todas las motos que tenés en el taller, en un solo lugar.</p></div></section><div class="envolver">';
   h+='<div class="resumen"><div><b>'+cuenta[0]+'</b><small>En trabajo</small></div><div><b>'+cuenta[1]+'</b><small>Esperan aprobación</small></div><div><b>'+cuenta[2]+'</b><small>Para retirar</small></div></div>';
-  h+='<button class="btn prim nueva" id="btn-nueva">+ Cargar moto nueva</button>';
+  h+='<button class="btn prim nueva" id="btn-nueva">+ Cargar moto nueva</button><p style="margin:-8px 0 16px;color:var(--gris);font-size:.88rem">Tip: instalala en tu celu desde el menú del navegador → <b>Agregar a pantalla principal</b>, y se abre como una app.</p>';
   motos.forEach(function(m){
     h+='<article class="moto" data-id="'+m.id+'"><div class="moto-top"><span class="mini"><i></i><b>'+esc(m.patente)+'</b></span><div><strong>'+esc(m.modelo)+'</strong><span>'+esc(m.cliente)+' · ingresó el '+esc(m.ingreso)+'</span></div></div>';
     h+='<label class="sr" style="font-weight:700;font-size:.85rem;color:var(--gris)">Estado<select class="sel-estado" style="margin-top:4px">'+ESTADOS.map(function(e,i){return '<option value="'+i+'"'+(i===m.estado?' selected':'')+'>'+e+'</option>'}).join('')+'</select></label>';
@@ -290,6 +296,7 @@ function render(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',render);render();
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 })();
 </script>
 </body>
