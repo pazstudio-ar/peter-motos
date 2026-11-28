@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peter Motos · Seguimiento de tu moto</title>
+<meta name="description" content="Peter Motos, taller de motos. Seguí el arreglo de tu moto: estado, fotos, presupuesto y pago.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0A1A33;--noche2:#12284A;--azul:#1E7BFF;--azul2:#5AB0FF;--acero:#D6DEE8;--fondo:#EEF2F7;--blanco:#fff;
+  --ambar:#F5A524;--verde:#16A34A;--texto:#0E1B2C;--gris:#5B6B80;
+  --d:'Saira Condensed',Impact,sans-serif;--t:'Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.02rem/1.5 var(--t);color:var(--texto);background:var(--fondo)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.envolver{width:min(760px,100% - 28px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:1.6rem}
+
+/* barra de muestra */
+.demo{background:var(--ambar);color:var(--noche);font-size:.88rem;font-weight:600}
+.demo .envolver{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 0}
+.demo nav{display:flex;gap:6px}
+.demo nav a{padding:5px 12px;border-radius:999px;text-decoration:none;border:2px solid var(--noche)}
+.demo nav a.on{background:var(--noche);color:#fff}
+
+/* cabecera */
+.cab{background:var(--noche);color:#fff}
+.cab .envolver{display:flex;align-items:center;gap:12px;padding:12px 0}
+.cab img{width:54px;height:60px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+.cab b{display:block;font:800 1.5rem/1 var(--d);font-style:italic;text-transform:uppercase}
+.cab small{color:var(--azul2);font-weight:600}
+.cab .wa{margin-left:auto;width:44px;height:44px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff}
+.cab .wa svg{width:24px;height:24px}
+
+/* patente estilo mercosur */
+.top{background:linear-gradient(180deg,var(--noche) 0,var(--noche) 60%,var(--fondo) 60%);padding:18px 0 4px}
+.patente{width:min(300px,86%);margin:0 auto;background:#fff;border:3px solid #111;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(10,26,51,.35)}
+.patente .banda{background:#0039A6;color:#fff;font:600 .72rem var(--t);letter-spacing:.12em;text-align:center;padding:4px 0}
+.patente .num{font:800 clamp(2.6rem,12vw,3.6rem)/1.15 var(--d);text-align:center;letter-spacing:.06em;color:#111}
+.moto-dato{text-align:center;margin:14px 0 0;color:var(--gris);font-weight:600}
+.saludo{text-align:center;margin:4px 0 0;font-size:1.1rem}
+
+/* tarjetas */
+.bloque{background:#fff;border-radius:18px;padding:20px;margin:16px 0}
+.bloque h2{margin-bottom:14px}
+.cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cabeza small{color:var(--gris);font-weight:600}
+
+/* seguimiento */
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pasos li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 18px}
+.pasos li:last-child{padding-bottom:0}
+.pasos li::before{content:"";position:absolute;left:16px;top:30px;bottom:-2px;width:3px;background:var(--acero)}
+.pasos li:last-child::before{display:none}
+.pasos .bola{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acero);color:var(--gris);font:800 1rem var(--d);position:relative;z-index:1}
+.pasos b{display:block;font-weight:700;padding-top:5px}
+.pasos span.f{font-size:.88rem;color:var(--gris)}
+.pasos li.hecho .bola{background:var(--azul);color:#fff}
+.pasos li.hecho::before{background:var(--azul)}
+.pasos li.ahora .bola{background:var(--ambar);color:var(--noche);box-shadow:0 0 0 5px rgba(245,165,36,.25)}
+.pasos li.ahora b{color:var(--noche)}
+.estado-chip{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem;background:var(--ambar);color:var(--noche)}
+.estado-chip.listo{background:var(--verde);color:#fff}
+
+/* fotos */
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.foto{border-radius:14px;overflow:hidden;background:var(--noche2);aspect-ratio:4/3;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto .vacia{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9FB3CC;font-size:.88rem;padding:10px}
+.foto .vacia svg{width:34px;height:34px;margin:0 auto 6px;display:block}
+.foto-tit{font:800 1.05rem var(--d);text-transform:uppercase;margin:0 0 6px}
+
+/* presupuesto */
+.items{width:100%;border-collapse:collapse}
+.items td{padding:10px 0;border-bottom:1px solid var(--fondo)}
+.items td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.items tr.total td{border-bottom:0;font:800 1.5rem var(--d);padding-top:14px}
+.acciones{display:grid;gap:10px;margin-top:16px}
+@media(min-width:560px){.acciones{grid-template-columns:1fr 1fr}}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 18px;border-radius:14px;border:0;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;text-align:center}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.prim{background:var(--azul);color:#fff}
+.btn.sec{background:var(--fondo);color:var(--texto)}
+.btn.verde{background:#25D366;color:#fff}
+.btn.mp{background:#00B1EA;color:#fff}
+.ok{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:12px;background:#E8F6EC;color:#14532D;font-weight:600}
+
+/* pago */
+.pago{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.pago div{background:var(--fondo);border-radius:12px;padding:12px 6px}
+.pago small{display:block;color:var(--gris);font-weight:600;font-size:.8rem}
+.pago b{font:800 1.3rem var(--d)}
+.pago .saldo{background:var(--noche);color:#fff}
+.pago .saldo small{color:var(--azul2)}
+
+/* historial */
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hist li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;font-size:.95rem}
+.hist time{color:var(--gris);font-weight:600}
+.prox{margin-top:16px;padding:14px;border-radius:12px;background:var(--noche);color:#fff;display:flex;gap:12px;align-items:center}
+.prox svg{width:28px;height:28px;flex:none;color:var(--ambar)}
+
+/* panel */
+.panel-cab{background:var(--noche);color:#fff;padding:20px 0}
+.panel-cab h1{font-size:2rem;font-style:italic}
+.panel-cab p{margin:4px 0 0;color:#B8C7DB}
+.resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.resumen div{background:#fff;border-radius:14px;padding:12px;text-align:center}
+.resumen b{display:block;font:800 1.8rem var(--d)}
+.resumen small{color:var(--gris);font-weight:600}
+.moto{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:grid;gap:12px}
+.moto-top{display:flex;gap:12px;align-items:center}
+.mini{flex:none;border:2px solid #111;border-radius:6px;overflow:hidden;background:#fff;width:92px;text-align:center}
+.mini i{display:block;height:6px;background:#0039A6}
+.mini b{font:800 1.15rem/1.4 var(--d);letter-spacing:.04em}
+.moto-top div{min-width:0}
+.moto-top strong{display:block}
+.moto-top span{color:var(--gris);font-size:.92rem}
+.moto select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--acero);background:#fff;font-weight:600}
+.moto .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.moto .btn{min-height:46px;font-size:.92rem}
+.nueva{width:100%;margin:6px 0 18px}
+
+/* formulario */
+.form label{display:block;font-weight:700;font-size:.92rem;margin:12px 0 6px}
+.form input,.form textarea{width:100%;padding:12px;border:2px solid var(--acero);border-radius:12px;background:#fff}
+.form textarea{min-height:80px;resize:vertical}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item-fila{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:8px;margin-bottom:8px}
+.item-fila button{border:0;border-radius:10px;background:var(--fondo);cursor:pointer;font-size:1.2rem}
+.prev{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prev img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+
+footer{background:var(--noche);color:#B8C7DB;padding:24px 0 30px;margin-top:24px;font-size:.92rem}
+footer b{color:#fff;font:800 1.3rem var(--d);font-style:italic;text-transform:uppercase}
+footer ul{margin:10px 0 0;padding-left:18px}
+
+.aviso{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--noche);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100% - 28px);transition:transform .25s;z-index:10}
+.aviso.ver{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo"><div class="envolver"><span>Muestra hecha por Paz Studio</span><nav><a href="#/moto/a1" id="v-cliente">Vista del cliente</a><a href="#/panel" id="v-panel">Panel del taller</a></nav></div></div>
+
+<header class="cab"><div class="envolver">
+  <img src="logo.jpg" alt="Logo de Peter Motos">
+  <div><b>Peter Motos</b><small>Taller de motos</small></div>
+  <a class="wa" href="https://wa.me/5491127249001" target="_blank" rel="noopener" aria-label="Escribir a Peter por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.28.6 4.5 1.73 6.45L3 29l6.83-1.79a12.9 12.9 0 0 0 6.2 1.58h.01c7.13 0 12.93-5.79 12.93-12.9S23.17 3 16.04 3Zm0 23.6h-.01a10.7 10.7 0 0 1-5.46-1.5l-.39-.23-4.05 1.06 1.08-3.95-.26-.4a10.66 10.66 0 0 1-1.64-5.68c0-5.9 4.82-10.71 10.74-10.71 5.92 0 10.73 4.8 10.73 10.71 0 5.9-4.82 10.7-10.74 10.7Zm5.89-8.02c-.32-.16-1.91-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.29.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.44 5.47 4.83.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg></a>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="envolver">
+  <b>Peter Motos</b> · Mantenimiento preventivo integral
+  <ul><li>Check-list general: filtros, transmisión, pastillas, neumáticos y fluidos</li><li>Puesta a punto: ajuste de válvulas, cuerpo de aceleración y carburador</li><li>Cambios de aceite, filtros y bujías · Carburación e inyección</li></ul>
+  <p>Presupuestos por WhatsApp al <a href="https://wa.me/5491127249001" target="_blank" rel="noopener">11 2724-9001</a></p>
+</div></footer>
+
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+(function(){
+var TALLER='5491127249001';
+var WA='<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.28.6 4.5 1.73 6.45L3 29l6.83-1.79a12.9 12.9 0 0 0 6.2 1.58h.01c7.13 0 12.93-5.79 12.93-12.9S23.17 3 16.04 3Zm0 23.6h-.01a10.7 10.7 0 0 1-5.46-1.5l-.39-.23-4.05 1.06 1.08-3.95-.26-.4a10.66 10.66 0 0 1-1.64-5.68c0-5.9 4.82-10.71 10.74-10.71 5.92 0 10.73 4.8 10.73 10.71 0 5.9-4.82 10.7-10.74 10.7Zm5.89-8.02c-.32-.16-1.91-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.29.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.44 5.47 4.83.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>';
+var CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+var ESTADOS=['Recibida','En diagnóstico','Presupuesto enviado','En reparación','Lista para retirar'];
+
+var base=[
+ {id:'a1',patente:'A123BCD',modelo:'Honda CB 190R',anio:'2021',km:'18.400',cliente:'Alan',tel:'',ingreso:'21/11',problema:'Le cuesta arrancar en frío y tironea cuando acelero.',estado:3,fechas:['21/11','22/11','22/11','24/11',''],
+  items:[['Cambio de aceite y filtro',28000],['Bujía nueva',9500],['Limpieza de carburador y puesta a punto',35000],['Mano de obra',30000]],aprobado:'22/11',sena:30000,
+  historial:[['12/05/26','Cambio de cubierta trasera','14.100 km'],['03/02/26','Service general y cadena','11.800 km']],prox:'Próximo service: a los 21.400 km o en marzo de 2027.',antes:[],despues:[]},
+ {id:'b2',patente:'A456FGH',modelo:'Yamaha FZ 2.0',anio:'2019',km:'32.050',cliente:'Martín',tel:'',ingreso:'19/11',problema:'Ruido en la transmisión y frena poco adelante.',estado:4,fechas:['19/11','19/11','20/11','21/11','25/11'],
+  items:[['Kit de transmisión',68000],['Pastillas de freno delanteras',22000],['Mano de obra',35000]],aprobado:'20/11',sena:50000,historial:[],prox:'Próximo service: a los 35.000 km.',antes:[],despues:[]},
+ {id:'c3',patente:'A789JKL',modelo:'Motomel Skua 150',anio:'2022',km:'9.300',cliente:'Sofi',tel:'',ingreso:'27/11',problema:'Pierde aceite y quiere el service de los 10.000.',estado:0,fechas:['27/11','','','',''],
+  items:[],aprobado:'',sena:0,historial:[],prox:'',antes:[],despues:[]}
+];
+var motos;
+try{motos=JSON.parse(localStorage.getItem('pm-motos'))}catch(e){}
+if(!Array.isArray(motos))motos=base;
+function guardar(){try{localStorage.setItem('pm-motos',JSON.stringify(motos.map(function(m){var c=Object.assign({},m);c.antes=[];c.despues=[];return c})))}catch(e){}}
+var fotosMem={};
+
+function $(s){return document.querySelector(s)}
+function plata(n){return '$'+Math.round(n).toLocaleString('es-AR')}
+function total(m){return m.items.reduce(function(a,i){return a+Number(i[1]||0)},0)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function aviso(t){var a=$('#aviso');a.textContent=t;a.classList.add('ver');clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove('ver')},3200)}
+function linkFicha(m){return location.href.split('#')[0]+'#/moto/'+m.id}
+function waTaller(msg){return 'https://wa.me/'+TALLER+'?text='+encodeURIComponent(msg)}
+
+function fotoBox(src,txt){return '<div class="foto">'+(src?'<img src="'+src+'" alt="">':'<div class="vacia"><div>'+CAM+esc(txt)+'</div></div>')+'</div>'}
+
+function ficha(m){
+  var t=total(m),saldo=Math.max(t-m.sena,0),fa=(fotosMem[m.id]||{}).antes||m.antes,fd=(fotosMem[m.id]||{}).despues||m.despues;
+  var h='<section class="top"><div class="envolver"><div class="patente"><div class="banda">REPÚBLICA ARGENTINA</div><div class="num">'+esc(m.patente)+'</div></div></div></section>';
+  h+='<div class="envolver"><p class="moto-dato">'+esc(m.modelo)+(m.anio?' · '+esc(m.anio):'')+(m.km?' · '+esc(m.km)+' km':'')+'</p><p class="saludo">Hola '+esc(m.cliente)+', acá podés seguir el arreglo de tu moto.</p>';
+  // seguimiento
+  h+='<section class="bloque"><div class="cabeza"><h2>¿Cómo va?</h2><span class="estado-chip'+(m.estado===4?' listo':'')+'">'+ESTADOS[m.estado]+'</span></div><ol class="pasos">';
+  ESTADOS.forEach(function(e,i){var c=i<m.estado?'hecho':i===m.estado?'ahora':'';h+='<li class="'+c+'"><span class="bola">'+(i<m.estado?'✓':i+1)+'</span><div><b>'+e+'</b><span class="f">'+(m.fechas[i]?m.fechas[i]:(i===m.estado?'Ahora':''))+'</span></div></li>'});
+  h+='</ol></section>';
+  // problema
+  h+='<section class="bloque"><h2>Lo que nos contaste</h2><p style="margin:0">'+esc(m.problema)+'</p><p style="margin:8px 0 0;color:var(--gris);font-size:.9rem">Ingresó al taller el '+esc(m.ingreso)+'.</p></section>';
+  // fotos
+  h+='<section class="bloque"><h2>Fotos</h2><div class="fotos"><div><p class="foto-tit">Cómo llegó</p>'+fotoBox(fa[0],'Foto de cómo llegó la moto')+'</div><div><p class="foto-tit">Cómo se va</p>'+fotoBox(fd[0],m.estado===4?'Foto de cómo quedó':'Cuando esté lista, la ves acá')+'</div></div></section>';
+  // presupuesto
+  h+='<section class="bloque"><div class="cabeza"><h2>Presupuesto</h2>'+(m.aprobado?'<small>Aprobado el '+esc(m.aprobado)+'</small>':'')+'</div>';
+  if(!m.items.length){h+='<p style="margin:0;color:var(--gris)">Peter está revisando la moto. Cuando tenga el presupuesto, lo vas a ver acá y te avisa por WhatsApp.</p>'}
+  else{
+    h+='<table class="items"><tbody>';m.items.forEach(function(i){h+='<tr><td>'+esc(i[0])+'</td><td>'+plata(i[1])+'</td></tr>'});h+='<tr class="total"><td>Total</td><td>'+plata(t)+'</td></tr></tbody></table>';
+    if(m.aprobado){h+='<div class="ok">✓ Aprobaste este presupuesto. ¡Gracias!</div>'}
+    else{h+='<div class="acciones"><a class="btn prim" id="aprobar" target="_blank" rel="noopener" href="'+waTaller('Hola Peter! Apruebo el presupuesto de la moto '+m.patente+' por '+plata(t)+'.')+'">Aprobar presupuesto</a><a class="btn sec" target="_blank" rel="noopener" href="'+waTaller('Hola Peter! Tengo una consulta sobre el presupuesto de la moto '+m.patente+'.')+'">Tengo una consulta</a></div>'}
+  }
+  h+='</section>';
+  // pago
+  if(t){h+='<section class="bloque"><h2>Pago</h2><div class="pago"><div><small>Total</small><b>'+plata(t)+'</b></div><div><small>Seña</small><b>'+plata(m.sena)+'</b></div><div class="saldo"><small>Saldo</small><b>'+plata(saldo)+'</b></div></div>';
+    if(saldo>0)h+='<div class="acciones"><a class="btn mp" href="#" id="pagar">Pagar el saldo con Mercado Pago</a><a class="btn sec" target="_blank" rel="noopener" href="'+waTaller('Hola Peter! Te paso el comprobante de la moto '+m.patente+'.')+'">Pagué por transferencia</a></div>';
+    h+='</section>'}
+  // historial
+  if(m.historial.length||m.prox){h+='<section class="bloque"><h2>Historial de tu moto</h2>';
+    if(m.historial.length){h+='<ul class="hist">';m.historial.forEach(function(x){h+='<li><time>'+esc(x[0])+'</time><span>'+esc(x[1])+' · '+esc(x[2])+'</span></li>'});h+='</ul>'}
+    if(m.prox)h+='<div class="prox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'+esc(m.prox)+' Te avisamos por WhatsApp.</span></div>';
+    h+='</section>'}
+  h+='<a class="btn verde" style="margin-bottom:8px" target="_blank" rel="noopener" href="'+waTaller('Hola Peter! Te escribo por la moto '+m.patente+'.')+'">'+WA+'Escribirle a Peter</a></div>';
+  return h;
+}
+
+function panel(){
+  var cuenta=[0,0,0];motos.forEach(function(m){if(m.estado===4)cuenta[2]++;else if(m.estado===2)cuenta[1]++;else cuenta[0]++});
+  var h='<section class="panel-cab"><div class="envolver"><h1>Panel del taller</h1><p>Todas las motos que tenés en el taller, en un solo lugar.</p></div></section><div class="envolver">';
+  h+='<div class="resumen"><div><b>'+cuenta[0]+'</b><small>En trabajo</small></div><div><b>'+cuenta[1]+'</b><small>Esperan aprobación</small></div><div><b>'+cuenta[2]+'</b><small>Para retirar</small></div></div>';
+  h+='<button class="btn prim nueva" id="btn-nueva">+ Cargar moto nueva</button>';
+  motos.forEach(function(m){
+    h+='<article class="moto" data-id="'+m.id+'"><div class="moto-top"><span class="mini"><i></i><b>'+esc(m.patente)+'</b></span><div><strong>'+esc(m.modelo)+'</strong><span>'+esc(m.cliente)+' · ingresó el '+esc(m.ingreso)+'</span></div></div>';
+    h+='<label class="sr" style="font-weight:700;font-size:.85rem;color:var(--gris)">Estado<select class="sel-estado" style="margin-top:4px">'+ESTADOS.map(function(e,i){return '<option value="'+i+'"'+(i===m.estado?' selected':'')+'>'+e+'</option>'}).join('')+'</select></label>';
+    h+='<div class="fila"><a class="btn sec" href="#/moto/'+m.id+'">Ver ficha</a><a class="btn verde mandar" href="#">'+WA+'Mandar link</a></div></article>';
+  });
+  h+='<p style="color:var(--gris);font-size:.88rem">Es una muestra: lo que cargues se guarda solo en este celular.</p></div>';
+  return h;
+}
+
+function formulario(){
+  return '<section class="panel-cab"><div class="envolver"><h1>Moto nueva</h1><p>Cargala cuando te la dejan. Tarda un minuto.</p></div></section><div class="envolver"><form class="bloque form" id="f-nueva">'+
+  '<div class="dos"><div><label for="n-pat">Patente</label><input id="n-pat" required placeholder="A000AAA" style="text-transform:uppercase"></div><div><label for="n-km">Kilómetros</label><input id="n-km" inputmode="numeric" placeholder="12.500"></div></div>'+
+  '<label for="n-mod">Marca y modelo</label><input id="n-mod" required placeholder="Ej: Honda Wave 110">'+
+  '<div class="dos"><div><label for="n-cli">Cliente</label><input id="n-cli" required placeholder="Nombre"></div><div><label for="n-tel">WhatsApp del cliente</label><input id="n-tel" inputmode="tel" placeholder="11 1234-5678"></div></div>'+
+  '<label for="n-pro">¿Qué le pasa?</label><textarea id="n-pro" placeholder="Lo que te contó el cliente"></textarea>'+
+  '<label for="n-fot">Fotos de cómo llegó</label><input id="n-fot" type="file" accept="image/*" capture="environment" multiple><div class="prev" id="prev"></div>'+
+  '<label>Presupuesto (podés completarlo después)</label><div id="items"></div><button type="button" class="btn sec" id="mas-item" style="width:100%;min-height:44px">+ Agregar ítem</button>'+
+  '<label for="n-sena">Seña</label><input id="n-sena" inputmode="numeric" placeholder="0">'+
+  '<div class="acciones"><button class="btn prim" type="submit">Guardar moto</button><a class="btn sec" href="#/panel">Cancelar</a></div></form></div>';
+}
+
+function itemFila(){var d=document.createElement('div');d.className='item-fila';d.innerHTML='<input placeholder="Descripción" aria-label="Descripción"><input inputmode="numeric" placeholder="$" aria-label="Precio"><button type="button" aria-label="Quitar">×</button>';d.querySelector('button').onclick=function(){d.remove()};$('#items').appendChild(d)}
+
+function num(v){return Number(String(v).replace(/[^\d]/g,''))||0}
+
+function render(){
+  var r=location.hash.replace('#','')||'/moto/a1',app=$('#app');
+  $('#v-cliente').classList.toggle('on',r.indexOf('/moto/')===0);
+  $('#v-panel').classList.toggle('on',r.indexOf('/panel')===0||r==='/nueva');
+  if(r==='/panel'){app.innerHTML=panel();
+    $('#btn-nueva').onclick=function(){location.hash='/nueva'};
+    app.querySelectorAll('.moto').forEach(function(el){var m=motos.find(function(x){return x.id===el.dataset.id});
+      el.querySelector('.sel-estado').onchange=function(e){m.estado=Number(e.target.value);var d=new Date();m.fechas[m.estado]=d.getDate()+'/'+(d.getMonth()+1);guardar();aviso('Estado actualizado: '+ESTADOS[m.estado]);render()};
+      el.querySelector('.mandar').onclick=function(e){e.preventDefault();var msg='Hola '+m.cliente+'! Soy Peter, de Peter Motos. Acá podés seguir el arreglo de tu '+m.modelo+': '+linkFicha(m);var tel=String(m.tel||'').replace(/\D/g,'');window.open('https://wa.me/'+(tel?('549'+tel.replace(/^0?(11)?/,'11')):'')+'?text='+encodeURIComponent(msg),'_blank')};
+    });
+  }else if(r==='/nueva'){app.innerHTML=formulario();itemFila();
+    $('#mas-item').onclick=itemFila;
+    var archivos=[];
+    $('#n-fot').onchange=function(e){archivos=[].slice.call(e.target.files).map(function(f){return URL.createObjectURL(f)});$('#prev').innerHTML=archivos.map(function(u){return '<img src="'+u+'" alt="">'}).join('')};
+    $('#f-nueva').onsubmit=function(e){e.preventDefault();var d=new Date(),hoy=d.getDate()+'/'+(d.getMonth()+1);
+      var items=[].slice.call(document.querySelectorAll('.item-fila')).map(function(f){var i=f.querySelectorAll('input');return [i[0].value.trim(),num(i[1].value)]}).filter(function(x){return x[0]&&x[1]});
+      var m={id:'m'+Date.now().toString(36),patente:$('#n-pat').value.trim().toUpperCase(),modelo:$('#n-mod').value.trim(),anio:'',km:$('#n-km').value.trim(),cliente:$('#n-cli').value.trim(),tel:$('#n-tel').value.trim(),ingreso:hoy,problema:$('#n-pro').value.trim()||'Sin detalle.',estado:items.length?2:0,fechas:[hoy,items.length?hoy:'',items.length?hoy:'','',''],items:items,aprobado:'',sena:num($('#n-sena').value),historial:[],prox:'',antes:[],despues:[]};
+      fotosMem[m.id]={antes:archivos,despues:[]};motos.unshift(m);guardar();aviso('Moto cargada. Ya le podés mandar el link al cliente.');location.hash='/moto/'+m.id};
+  }else{var id=r.split('/')[2],m=motos.find(function(x){return x.id===id})||motos[0];app.innerHTML=ficha(m);
+    var p=$('#pagar');if(p)p.onclick=function(e){e.preventDefault();aviso('En la versión real, acá va el link de pago de Mercado Pago de Peter.')};
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);render();
+})();
+</script>
+</body>
+</html>
